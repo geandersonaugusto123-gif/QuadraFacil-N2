@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: quadrafacil_n2
+      POSTGRES_USER: quadrafacil
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quadrafacil -d quadrafacil_n2"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  backend:
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/quadrafacil_n2
+      DB_USER: quadrafacil
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no arquivo .env}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      CORS_ORIGIN: http://localhost:5173
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - photos:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+volumes:
+  database:
+  photos:

@@ -1,0 +1,40 @@
+### Login: copie o token da resposta para a variável abaixo
+@base = http://localhost:8080/api
+@token = COLE_O_TOKEN_AQUI
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"username":"admin","senha":"admin123"}
+
+### Planos
+GET {{base}}/planos
+Authorization: Bearer {{token}}
+
+### Novo plano
+POST {{base}}/planos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"nome":"Plano exemplo","descricao":"30 dias de esporte","preco":99.90,"duracaoDias":30,"descontoPercentual":15,"ativo":true}
+
+### Assinaturas (informe IDs existentes e uma data de hoje ou futura)
+POST {{base}}/assinaturas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"usuarioId":1,"planoId":1,"dataInicio":"2026-12-01","status":"ATIVA"}
+
+### Atualizar plano
+PUT {{base}}/planos/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"nome":"Plano exemplo editado","descricao":"Oferta revisada","preco":109.90,"duracaoDias":30,"descontoPercentual":10,"ativo":true}
+
+### Excluir assinatura antes do plano
+DELETE {{base}}/assinaturas/2
+Authorization: Bearer {{token}}
+
+### Excluir plano
+DELETE {{base}}/planos/2
+Authorization: Bearer {{token}}

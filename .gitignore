@@ -1,0 +1,17 @@
+target/
+node_modules/
+dist/
+data/
+uploads/
+.env
+.env.*
+!.env.example
+*.mv.db
+*.trace.db
+*.jks
+*.p12
+*.key
+*.log
+.idea/
+.vscode/
+*.tsbuildinfo
