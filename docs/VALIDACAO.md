@@ -4,7 +4,7 @@
 
 O comando Maven `test` passou com o `pom.xml` principal em Java 25, mantendo o alvo de compilação Java 17. Foram 16 testes aprovados, sendo 12 de integração e 4 de JWT, sem falhas, erros ou testes ignorados. O empacotamento com `mvn -DskipTests package` também concluiu com sucesso depois dos testes.
 
-A instalação das dependências do front-end com `npm ci` falhou no ambiente da revisão. O build do front-end e a demonstração no navegador ainda precisam ser verificados.
+O front-end compilou com Node.js 24 e Vite 7 após uma instalação limpa das dependências do lockfile com `npm ci --offline`, usando o cache local. O comando `npm run build` gerou os arquivos em `frontend/dist/`. Docker, PostgreSQL e o fluxo completo no navegador ficam pendentes de verificação.
 
 ## Validação de 11/11/2026
 
